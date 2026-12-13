@@ -127,6 +127,66 @@
             <p>You're doing great. Keep blooming!</p>
         </section>
 
+<section id="flashcard-panel" hidden>
+
+    <h2>🌸 StudyBloom Flashcards</h2>
+
+    <img src="images/sakura-pony.png"
+         class="flashcard-mascot"
+         alt="Sakura the pony">
+
+    <p id="flashcard-topic"></p>
+
+    <p id="flashcard-counter"></p>
+
+    <progress id="flashcard-progress"
+              value="0" max="1">
+    </progress>
+
+    <div id="flashcard-play">
+
+        <button id="flashcard">
+            <span id="card-side">QUESTION</span>
+            <span id="card-content"></span>
+            <small>Tap to flip 🌸</small>
+        </button>
+
+        <div class="flashcard-controls">
+            <button id="previous-card">← Previous</button>
+            <button id="shuffle-cards">🔀 Shuffle</button>
+            <button id="next-card">Next →</button>
+        </div>
+
+        <div class="flashcard-ratings">
+            <button id="known-card">✓ I know it!</button>
+            <button id="review-card">♡ More practice</button>
+        </div>
+
+    </div>
+
+    <div class="flashcard-stats">
+        <p>Learned: <span id="known-count">0</span></p>
+        <p>To review: <span id="review-count">0</span></p>
+    </div>
+
+    <div id="flashcard-results" hidden>
+        <h2>🌸 Round Complete!</h2>
+        <p id="flashcard-message"></p>
+
+        <button id="retry-missed">
+            🌱 Review missed cards
+        </button>
+
+        <button id="restart-cards">
+            🔄 Restart flashcards
+        </button>
+    </div>
+
+    <button id="close-flashcards">
+        🏡 Return to dashboard
+    </button>
+
+</section>
     </main>
 
     <footer>
