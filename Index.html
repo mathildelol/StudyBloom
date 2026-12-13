@@ -83,7 +83,105 @@
         <section class="games">
             <h2>Study Games</h2>
             <button id="open-flashcards">📚 Flashcards</button>
-            <button>📝 Practice Tests</button>
+            
+<section id="quiz-panel" hidden>
+
+    <h2>🌸 StudyBloom Practice Tests</h2>
+
+    <img src="images/sakura-pony.png"
+         class="quiz-mascot"
+         alt="Sakura the pony">
+
+    <p id="quiz-topic"></p>
+
+    <div id="quiz-setup">
+
+        <h3>Choose your difficulty</h3>
+
+        <div class="difficulty-grid">
+            <button data-difficulty="easy">
+                🌱 Easy
+            </button>
+            <button data-difficulty="medium">
+                🌷 Medium
+            </button>
+            <button data-difficulty="hard">
+                🌸 Hard
+            </button>
+            <button data-difficulty="challenge">
+                ⭐ Challenge
+            </button>
+        </div>
+
+        <p id="quiz-setup-message"></p>
+
+    </div>
+
+    <div id="quiz-play" hidden>
+
+        <p id="quiz-counter"></p>
+
+        <progress id="quiz-progress"
+                  value="0" max="1">
+        </progress>
+
+        <div class="question-box">
+            <p id="quiz-question"></p>
+        </div>
+
+        <div id="quiz-options"></div>
+
+        <div id="quiz-feedback"
+             aria-live="polite" hidden>
+        </div>
+
+        <button id="next-question" hidden>
+            Next question →
+        </button>
+
+    </div>
+
+    <div id="quiz-results" hidden>
+
+        <h2>🌸 Quiz Complete!</h2>
+
+        <img src="images/bunny.png"
+             class="quiz-mascot"
+             alt="StudyBloom bunny">
+
+        <p id="quiz-score"></p>
+
+        <p id="quiz-result-message"></p>
+
+        <div class="quiz-statistics">
+
+            <p>Correct
+                <span id="quiz-correct">0</span>
+            </p>
+
+            <p>Incorrect
+                <span id="quiz-incorrect">0</span>
+            </p>
+
+        </div>
+
+        <button id="retry-quiz">
+            🌱 Retry missed questions
+        </button>
+
+        <button id="restart-quiz">
+            🔄 New quiz
+        </button>
+
+    </div>
+
+    <button id="close-quiz">
+        🏡 Return to dashboard
+    </button>
+
+</section>
+
+            <button id="open-quiz">📝 Practice Tests</button>
             <button>🧠 Memory Games</button>
             <button>✏️ Create Study Sets</button>
         </section>
