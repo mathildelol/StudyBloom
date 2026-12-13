@@ -329,3 +329,58 @@ footer {
     background: #FCE0EB;
     border-color: #F7BBD0;
 }
+
+/* STUDYBLOOM ORIGINAL ARTWORK */
+
+.mascot-area {
+    text-align: center;
+    padding: 15px;
+}
+
+.mascot {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.mascot-name {
+    color: #8B6855;
+    font-size: 18px !important;
+    font-weight: bold;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Soft decorative sakura petals */
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 15px;
+    height: 22px;
+    background: #F7BBD0;
+    border-radius: 70% 30% 70% 30%;
+    transform: rotate(35deg);
+    box-shadow:
+        -25px 35px 0 #FBE1EB,
+        -5px 65px 0 #F7BBD0,
+        -45px 10px 0 #FBE1EB;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot {
+        animation: none;
+    }
+}
