@@ -563,3 +563,134 @@ button.selected-subject::after {
 .subjects button {
     transition: background 0.2s ease;
 }
+
+/* STUDYBLOOM FLASHCARDS */
+
+[hidden] {
+    display: none !important;
+}
+
+#flashcard-panel {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: #FFF8EE;
+    border: 3px solid #F7BBD0;
+    padding: 25px;
+}
+
+.flashcard-mascot {
+    width: 110px;
+    height: auto;
+}
+
+#flashcard-topic {
+    color: #8B6855;
+    font-weight: bold;
+}
+
+#flashcard-progress {
+    width: 100%;
+    height: 14px;
+    accent-color: #E9ADC4;
+}
+
+#flashcard {
+    background: #DCEEF9;
+    border: 3px solid #BBDDF3;
+    border-radius: 30px;
+    min-height: 260px;
+    padding: 30px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    box-shadow: 0 6px 0 #C3DDED;
+    overflow-wrap: anywhere;
+}
+
+#flashcard.flipped {
+    background: #FFE8DA;
+    border-color: #FFC99F;
+}
+
+#card-side {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #8B6855;
+}
+
+#card-content {
+    font-size: clamp(20px, 4vw, 28px);
+    line-height: 1.5;
+    color: #426887;
+}
+
+.flashcard-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.flashcard-ratings,
+.flashcard-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+#known-card {
+    background: #E3EED7;
+    border-color: #B9D3A5;
+    color: #59734D;
+}
+
+#review-card {
+    background: #FBE1EB;
+    border-color: #F7BBD0;
+    color: #946078;
+}
+
+.flashcard-stats p {
+    background: #FFFCF6;
+    border: 2px dashed #FFC99F;
+    border-radius: 20px;
+    padding: 15px;
+}
+
+#known-count,
+#review-count {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#flashcard-results {
+    background: #FFF0E3;
+    border: 2px solid #F7BBD0;
+    border-radius: 25px;
+    padding: 20px;
+}
+
+#flashcard-panel button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    #flashcard-panel {
+        padding: 15px;
+    }
+
+    #flashcard {
+        min-height: 230px;
+        padding: 20px;
+    }
+
+    .flashcard-controls button {
+        font-size: 13px;
+        padding: 10px 4px;
+    }
+}
