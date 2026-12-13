@@ -362,3 +362,308 @@ document.querySelector(".subjects")
             closeFlashcards();
         }
     });
+
+// ======================================
+// SAKURA'S MEMORY GARDEN ENGINE
+// ======================================
+
+const mem = id => document.getElementById(id);
+
+const memoryAnimals = [
+    { name: "Bunny", file: "bunny.png" },
+    { name: "Bear", file: "bear.png" },
+    { name: "Kitten", file: "kitten.png" },
+    { name: "Sakura", file: "sakura-pony.png" },
+    { name: "Fox", file: "fox.png" },
+    { name: "Frog", file: "frog.png" },
+    { name: "Puppy", file: "puppy.png" }
+];
+
+let memorySequence = [];
+let memoryAnswers = [];
+let memoryPhase = "setup";
+
+// OPEN THE GAME
+
+function openMemory() {
+
+    closeFlashcards();
+    closeQuiz();
+
+    mem("memory-panel").hidden = false;
+
+    showMemorySetup();
+
+    mem("memory-panel").scrollIntoView({
+        block: "start"
+    });
+}
+
+// DIFFICULTY SELECTION
+
+function showMemorySetup() {
+
+    memoryPhase = "setup";
+
+    mem("memory-setup").hidden = false;
+    mem("memory-play").hidden = true;
+    mem("memory-results").hidden = true;
+}
+
+document.querySelectorAll("[data-memory]")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            startMemory(
+                Number(button.dataset.memory)
+            );
+
+        });
+    });
+
+// GENERATE A RANDOM SEQUENCE
+
+function startMemory(length) {
+
+    memorySequence = Array.from(
+        { length },
+        () => Math.floor(
+            Math.random() * memoryAnimals.length
+        )
+    );
+
+    memoryAnswers = [];
+    memoryPhase = "memorize";
+
+    mem("memory-setup").hidden = true;
+    mem("memory-results").hidden = true;
+    mem("memory-play").hidden = false;
+
+    mem("memory-ready").hidden = false;
+    mem("memory-choices").hidden = true;
+    mem("memory-undo").hidden = true;
+
+    mem("memory-instructions").textContent =
+        "Memorize these animals in order!";
+
+    renderMemorySequence(
+        "memory-sequence",
+        memorySequence
+    );
+}
+
+// CREATE ANIMAL ILLUSTRATIONS
+
+function createMemoryImage(index) {
+
+    const animal = memoryAnimals[index];
+
+    const image = document.createElement("img");
+
+    image.src = "images/" + animal.file;
+    image.alt = animal.name;
+
+    return image;
+}
+
+// DISPLAY A SEQUENCE
+
+function renderMemorySequence(id, sequence) {
+
+    const container = mem(id);
+
+    container.replaceChildren();
+
+    sequence.forEach(index => {
+
+        const tile = document.createElement("div");
+
+        tile.className = "memory-tile";
+
+        if (index === null) {
+            tile.textContent = "?";
+        } else {
+            tile.appendChild(
+                createMemoryImage(index)
+            );
+        }
+
+        container.appendChild(tile);
+    });
+}
+
+// BEGIN THE RECALL ROUND
+
+mem("memory-ready").addEventListener("click", () => {
+
+    memoryPhase = "recall";
+
+    mem("memory-ready").hidden = true;
+    mem("memory-choices").hidden = false;
+    mem("memory-undo").hidden = false;
+
+    mem("memory-instructions").textContent =
+        "Choose the animals in the original order!";
+
+    renderMemoryAnswers();
+    renderMemoryChoices();
+});
+
+// DISPLAY THE ANIMAL BUTTONS
+
+function renderMemoryChoices() {
+
+    const container = mem("memory-choices");
+
+    container.replaceChildren();
+
+    memoryAnimals.forEach((animal, index) => {
+
+        const button = document.createElement("button");
+
+        button.setAttribute(
+            "aria-label", animal.name
+        );
+
+        button.appendChild(
+            createMemoryImage(index)
+        );
+
+        button.addEventListener("click", () => {
+
+            chooseMemoryAnimal(index);
+
+        });
+
+        container.appendChild(button);
+    });
+}
+
+// RECORD AN ANSWER
+
+function chooseMemoryAnimal(index) {
+
+    if (memoryPhase !== "recall") return;
+
+    if (memoryAnswers.length >=
+        memorySequence.length) return;
+
+    memoryAnswers.push(index);
+
+    renderMemoryAnswers();
+
+    if (memoryAnswers.length ===
+        memorySequence.length) {
+
+        finishMemory();
+    }
+}
+
+// DISPLAY ANSWER SLOTS
+
+function renderMemoryAnswers() {
+
+    const slots = memorySequence.map(
+        (_, index) =>
+            memoryAnswers[index] ?? null
+    );
+
+    renderMemorySequence(
+        "memory-sequence", slots
+    );
+}
+
+// UNDO A CHOICE
+
+mem("memory-undo").addEventListener("click", () => {
+
+    if (memoryPhase !== "recall") return;
+
+    memoryAnswers.pop();
+
+    renderMemoryAnswers();
+});
+
+// FINAL RESULTS
+
+function finishMemory() {
+
+    memoryPhase = "results";
+
+    mem("memory-play").hidden = true;
+    mem("memory-results").hidden = false;
+
+    const correct = memoryAnswers.filter(
+        (answer, index) =>
+            answer === memorySequence[index]
+    ).length;
+
+    mem("memory-score").textContent =
+        correct + " / " + memorySequence.length;
+
+    mem("memory-message").textContent =
+        correct === memorySequence.length
+        ? "🌸 Wonderful memory! You remembered everything!"
+        : "🌱 Great practice! Keep growing!";
+
+    renderMemorySequence(
+        "memory-correct-sequence",
+        memorySequence
+    );
+
+    renderMemorySequence(
+        "memory-user-sequence",
+        memoryAnswers
+    );
+}
+
+// RESTART AND CLOSE
+
+mem("memory-restart").addEventListener(
+    "click", showMemorySetup
+);
+
+function closeMemory() {
+
+    mem("memory-panel").hidden = true;
+
+    memoryPhase = "setup";
+}
+
+mem("open-memory").addEventListener(
+    "click", openMemory
+);
+
+mem("close-memory").addEventListener("click", () => {
+
+    closeMemory();
+
+    mem("open-memory").focus();
+});
+
+// SWITCH BETWEEN STUDY ACTIVITIES
+
+mem("open-flashcards").addEventListener(
+    "click", closeMemory
+);
+
+mem("open-quiz").addEventListener(
+    "click", closeMemory
+);
+
+document.querySelector(".grades")
+    .addEventListener("click", event => {
+
+        if (event.target.closest("[data-grade]")) {
+            closeMemory();
+        }
+    });
+
+document.querySelector(".subjects")
+    .addEventListener("click", event => {
+
+        if (event.target.closest("button")) {
+            closeMemory();
+        }
+    });
