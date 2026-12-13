@@ -384,3 +384,153 @@ footer {
         animation: none;
     }
 }
+
+/* ==============================
+   STUDYBLOOM KAWAII ILLUSTRATIONS
+   ============================== */
+
+/* School animal mascots */
+
+.school-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.school-heading img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+/* Cherry blossom garden */
+
+.garden-art {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 15px auto;
+}
+
+/* Collectible animal gallery */
+
+.animal-collection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 12px;
+    background: #FFF0E3;
+    border: 2px dashed #FFC99F;
+    border-radius: 22px;
+    margin: 15px 0;
+}
+
+.animal-collection img {
+    width: 100%;
+    height: 80px;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.animal-collection img:hover {
+    transform: translateY(-5px);
+}
+
+/* Sakura header decorations */
+
+header {
+    position: relative;
+    overflow: hidden;
+}
+
+header h1,
+header p {
+    position: relative;
+    z-index: 1;
+}
+
+.sakura-left,
+.sakura-right {
+    position: absolute;
+    width: 18%;
+    max-width: 150px;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.sakura-left {
+    top: 5px;
+    left: 5px;
+}
+
+.sakura-right {
+    bottom: 5px;
+    right: 5px;
+    transform: scaleX(-1);
+}
+
+/* Cloud banner headings */
+
+section h2 {
+    background-color: #DCEEF9;
+    background-image: url("images/cloud-banner.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: none;
+    min-height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 20px;
+}
+
+/* Soft decorative borders */
+
+section {
+    border-radius: 28px;
+}
+
+.grades {
+    background-color: #FFF8EE;
+}
+
+.rewards {
+    background-color: #FFF5E8;
+}
+
+/* Smaller screens */
+
+@media (max-width: 600px) {
+    .school-heading img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .animal-collection img {
+        height: 65px;
+    }
+
+    .sakura-left,
+    .sakura-right {
+        opacity: 0.4;
+        width: 16%;
+    }
+
+    section h2 {
+        font-size: 18px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .animal-collection img {
+        transition: none;
+    }
+
+    .animal-collection img:hover {
+        transform: none;
+    }
+}
