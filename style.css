@@ -283,3 +283,49 @@ footer {
         transform: none;
     }
 }
+
+/* STUDYBLOOM GRADE SELECTION */
+
+.grades {
+    grid-column: 1 / -1;
+    background: #FFFCF6;
+    border: 2px solid #F7BBD0;
+}
+
+.grades p {
+    text-align: center;
+}
+
+.grades h3 {
+    text-align: center;
+    color: #8B6855;
+    background: #FFF0E3;
+    border-radius: 20px;
+    padding: 12px;
+}
+
+.grade-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(100px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.grade-grid button {
+    background: #DCEEF9;
+    border: 2px solid #BBDDF3;
+    border-radius: 20px;
+    padding: 18px 8px;
+    font-size: 17px;
+}
+
+.grade-grid button:nth-child(even) {
+    background: #FFE8DA;
+    border-color: #FFC99F;
+}
+
+.grade-grid button:hover {
+    background: #FCE0EB;
+    border-color: #F7BBD0;
+}
