@@ -1,238 +1,378 @@
 
-// ======================================
-// STUDYBLOOM — INTERACTIVE SYSTEM
-// Learn, play & bloom!
-// ======================================
+// STUDYBLOOM FLASHCARD DATABASE
+// Starter content for grades 3–12.
 
-const subjectsByGrade = {
-    3: [
-        "Math", "Reading", "Grammar",
-        "Science", "Social Studies"
-    ],
-    4: [
-        "Math", "Reading", "Grammar",
-        "Science", "Social Studies"
-    ],
-    5: [
-        "Math", "English", "Grammar",
-        "Science", "History", "Geography"
-    ],
-    6: [
-        "Math", "English", "Grammar",
-        "Earth Science", "Ancient History",
-        "World Languages"
-    ],
-    7: [
-        "Math", "Pre-Algebra", "English",
-        "Grammar", "Life Science",
-        "Medieval History", "Spanish", "French"
-    ],
-    8: [
-        "Math", "Algebra", "English",
-        "Physical Science", "US History",
-        "Spanish", "French"
-    ],
-    9: [
-        "Algebra 1", "Geometry", "English",
-        "Biology", "World History",
-        "Spanish", "French"
-    ],
-    10: [
-        "Geometry", "Algebra 2", "English",
-        "Chemistry", "World History",
-        "Spanish", "French"
-    ],
-    11: [
-        "Algebra 2", "Precalculus", "English",
-        "Physics", "US History",
-        "Spanish", "French"
-    ],
-    12: [
-        "Precalculus", "Calculus", "Statistics",
-        "English", "Physics", "Economics",
-        "Government", "Spanish", "French"
-    ]
+const flashcardDatabase = {
+
+    3: {
+        "Math": [
+            ["What is 6 × 4?", "24"],
+            ["What is 36 ÷ 6?", "6"],
+            ["How many sides does a triangle have?", "3"],
+            ["What is half of 18?", "9"]
+        ]
+    },
+
+    4: {
+        "Math": [
+            ["What is 12 × 8?", "96"],
+            ["What is 1/2 + 1/4?", "3/4"],
+            ["What is the value of 7 in 7,432?", "7,000"],
+            ["What is a right angle?", "An angle of 90 degrees."]
+        ]
+    },
+
+    5: {
+        "Math": [
+            ["What is 0.5 as a fraction?", "1/2"],
+            ["What is 3/4 × 2?", "1 1/2"],
+            ["What is 2.5 + 3.7?", "6.2"],
+            ["What is the volume of a 3 × 4 × 5 prism?",
+             "60 cubic units."]
+        ]
+    },
+
+    6: {
+        "Math": [
+            ["What is the absolute value of -8?", "8"],
+            ["Simplify 12:18.", "2:3"],
+            ["What is 25% of 80?", "20"],
+            ["Solve x + 7 = 15.", "x = 8"]
+        ]
+    },
+
+    7: {
+        "Math": [
+            ["What is a dilation?",
+             "A transformation that changes size proportionally."],
+            ["What does a scale factor of 2 do?",
+             "Doubles the dimensions."],
+            ["What does a scale factor of 0.5 do?",
+             "Reduces the dimensions by half."],
+            ["What are similar figures?",
+             "Figures with the same shape and proportional sides."],
+            ["What is the origin?", "(0, 0)"]
+        ],
+
+        "Spanish": [
+            ["What does la escuela mean?", "The school."],
+            ["What does aprender mean?", "To learn."],
+            ["What does nosotros mean?", "We."],
+            ["What does el cuaderno mean?", "The notebook."]
+        ],
+
+        "Medieval History": [
+            ["What was feudalism?",
+             "A system of landholding and obligations."],
+            ["What was a manor?",
+             "A landed estate and its associated community."],
+            ["What was a guild?",
+             "An association of merchants or craftspeople."],
+            ["What was a monastery?",
+             "A religious community where monks lived."]
+        ]
+    },
+
+    8: {
+        "Math": [
+            ["Solve 3x + 4 = 19.", "x = 5"],
+            ["What is the slope formula?", "(y2 - y1) / (x2 - x1)"],
+            ["What is the square root of 144?", "12"],
+            ["What is 2 raised to the fifth power?", "32"]
+        ]
+    },
+
+    9: {
+        "Algebra 1": [
+            ["Solve 2x - 6 = 14.", "x = 10"],
+            ["Factor x² + 5x + 6.", "(x + 2)(x + 3)"],
+            ["What is the slope-intercept form?", "y = mx + b"],
+            ["What is the slope of y = 4x + 7?", "4"]
+        ]
+    },
+
+    10: {
+        "Geometry": [
+            ["What is the Pythagorean theorem?", "a² + b² = c²"],
+            ["What is the area of a circle?", "πr²"],
+            ["What is the sum of a triangle's interior angles?",
+             "180 degrees."],
+            ["What are congruent figures?",
+             "Figures with the same shape and size."]
+        ]
+    },
+
+    11: {
+        "Precalculus": [
+            ["What is sin(30°)?", "1/2"],
+            ["What is cos(60°)?", "1/2"],
+            ["What is log base 10 of 100?", "2"],
+            ["What is the period of sin(x)?", "2π"]
+        ]
+    },
+
+    12: {
+        "Calculus": [
+            ["What is the derivative of x²?", "2x"],
+            ["What is the derivative of sin(x)?", "cos(x)"],
+            ["What is the derivative of a constant?", "0"],
+            ["What is the indefinite integral of 2x?",
+             "x² + C"]
+        ]
+    }
 };
 
-// Load the student's saved preferences.
+// ======================================
+// STUDYBLOOM FLASHCARD GAME ENGINE
+// ======================================
 
-let selectedGrade = Number(
-    localStorage.getItem("studybloomGrade")
-) || null;
+const fcPanel =
+    document.getElementById("flashcard-panel");
 
-let selectedSubject =
-    localStorage.getItem("studybloomSubject") || "";
+const fcCard =
+    document.getElementById("flashcard");
 
-// Find the homepage sections.
+let activeCards = [];
+let cardIndex = 0;
+let cardFlipped = false;
+let cardRatings = {};
 
-const gradeButtons =
-    document.querySelectorAll("[data-grade]");
+function openFlashcards() {
 
-const subjectSection =
-    document.querySelector(".subjects");
-
-const gamesSection =
-    document.querySelector(".games");
-
-// Create a status message.
-
-const statusMessage = document.createElement("p");
-
-statusMessage.className = "study-status";
-statusMessage.setAttribute("aria-live", "polite");
-
-gamesSection.prepend(statusMessage);
-
-// Select a grade.
-
-function selectGrade(grade) {
-
-    if (!subjectsByGrade[grade]) return;
-
-    selectedGrade = grade;
-    selectedSubject = "";
-
-    localStorage.setItem(
-        "studybloomGrade", grade
-    );
-
-    localStorage.removeItem(
-        "studybloomSubject"
-    );
-
-    updateGradeButtons();
-    displaySubjects();
-    updateStatus();
-}
-
-// Highlight the selected grade.
-
-function updateGradeButtons() {
-
-    gradeButtons.forEach(button => {
-
-        const active =
-            Number(button.dataset.grade) ===
-            selectedGrade;
-
-        button.classList.toggle(
-            "selected-grade", active
-        );
-
-        button.setAttribute(
-            "aria-pressed", String(active)
-        );
-    });
-}
-
-// Display subjects for the selected grade.
-
-function displaySubjects() {
-
-    subjectSection.replaceChildren();
-
-    const heading = document.createElement("h2");
-
-    heading.textContent = selectedGrade
-        ? "Grade " + selectedGrade + " Subjects"
-        : "Choose a Subject";
-
-    subjectSection.appendChild(heading);
-
-    if (!selectedGrade) {
-
-        const message = document.createElement("p");
-
-        message.textContent =
-            "Choose your grade to begin!";
-
-        subjectSection.appendChild(message);
+    if (!selectedGrade || !selectedSubject) {
+        alert("🌸 Please choose your grade and subject first!");
         return;
     }
 
-    subjectsByGrade[selectedGrade].forEach(subject => {
+    const deck =
+        flashcardDatabase[selectedGrade]?.[selectedSubject];
 
-        const button = document.createElement("button");
+    if (!deck || deck.length === 0) {
+        alert("🌸 Flashcards for this subject are coming soon!");
+        return;
+    }
 
-        button.textContent = subject;
+    activeCards = deck.map((card, index) => ({
+        id: index,
+        question: card[0],
+        answer: card[1]
+    }));
 
-        const active = subject === selectedSubject;
+    cardIndex = 0;
+    cardFlipped = false;
+    cardRatings = {};
 
-        button.classList.toggle(
-            "selected-subject", active
-        );
+    document.getElementById(
+        "flashcard-topic"
+    ).textContent =
+        "Grade " + selectedGrade +
+        " • " + selectedSubject;
 
-        button.setAttribute(
-            "aria-pressed", String(active)
-        );
+    fcPanel.hidden = false;
 
-        button.addEventListener("click", () => {
-            selectSubject(subject);
-        });
+    renderFlashcard();
 
-        subjectSection.appendChild(button);
+    fcPanel.scrollIntoView({
+        behavior: "auto",
+        block: "start"
     });
+
+    fcCard.focus({ preventScroll: true });
 }
 
-// Select a subject.
+// Display the current card.
 
-function selectSubject(subject) {
+function renderFlashcard() {
 
-    selectedSubject = subject;
+    if (!activeCards.length) return;
 
-    localStorage.setItem(
-        "studybloomSubject", subject
+    const card = activeCards[cardIndex];
+
+    document.getElementById(
+        "card-content"
+    ).textContent =
+        cardFlipped ? card.answer : card.question;
+
+    document.getElementById(
+        "card-side"
+    ).textContent =
+        cardFlipped ? "♡ ANSWER ♡" : "✧ QUESTION ✧";
+
+    fcCard.classList.toggle(
+        "flipped", cardFlipped
     );
 
-    displaySubjects();
-    updateStatus();
+    document.getElementById(
+        "flashcard-counter"
+    ).textContent =
+        "Card " + (cardIndex + 1) +
+        " of " + activeCards.length;
+
+    document.getElementById(
+        "known-card"
+    ).disabled = !cardFlipped;
+
+    document.getElementById(
+        "review-card"
+    ).disabled = !cardFlipped;
+
+    updateFlashcardStats();
 }
 
-// Update the study dashboard.
+// Flip the card.
 
-function updateStatus() {
+fcCard.addEventListener("click", () => {
 
-    if (!selectedGrade) {
-        statusMessage.textContent =
-            "🌸 Choose your grade to get started!";
-    } else if (!selectedSubject) {
-        statusMessage.textContent =
-            "🌸 Grade " + selectedGrade +
-            " — Choose a subject!";
-    } else {
-        statusMessage.textContent =
-            "🌸 Grade " + selectedGrade +
-            " • " + selectedSubject;
-    }
-}
-
-// Connect the grade buttons.
-
-gradeButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        selectGrade(
-            Number(button.dataset.grade)
-        );
-    });
+    cardFlipped = !cardFlipped;
+    renderFlashcard();
 });
 
-// Restore preferences when the website opens.
+// Move between cards.
 
-if (!subjectsByGrade[selectedGrade]) {
-    selectedGrade = null;
+function moveFlashcard(direction) {
+
+    if (!activeCards.length) return;
+
+    cardIndex =
+        (cardIndex + direction + activeCards.length)
+        % activeCards.length;
+
+    cardFlipped = false;
+
+    renderFlashcard();
 }
 
-if (
-    !selectedGrade ||
-    !subjectsByGrade[selectedGrade].includes(
-        selectedSubject
-    )
-) {
-    selectedSubject = "";
+document.getElementById(
+    "previous-card"
+).addEventListener("click", () => {
+    moveFlashcard(-1);
+});
+
+document.getElementById(
+    "next-card"
+).addEventListener("click", () => {
+    moveFlashcard(1);
+});
+
+// Shuffle the deck.
+
+document.getElementById(
+    "shuffle-cards"
+).addEventListener("click", () => {
+
+    for (let i = activeCards.length - 1; i > 0; i--) {
+
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
+
+        [activeCards[i], activeCards[j]] =
+            [activeCards[j], activeCards[i]];
+    }
+
+    cardIndex = 0;
+    cardFlipped = false;
+
+    renderFlashcard();
+});
+
+// Record the student's answer.
+
+function rateFlashcard(rating) {
+
+    if (!activeCards.length || !cardFlipped) return;
+
+    const card = activeCards[cardIndex];
+
+    cardRatings[card.id] = rating;
+
+    moveFlashcard(1);
 }
 
-updateGradeButtons();
-displaySubjects();
-updateStatus();
+document.getElementById(
+    "known-card"
+).addEventListener("click", () => {
+    rateFlashcard("known");
+});
+
+document.getElementById(
+    "review-card"
+).addEventListener("click", () => {
+    rateFlashcard("review");
+});
+
+// Update progress.
+
+function updateFlashcardStats() {
+
+    const ratings = Object.values(cardRatings);
+
+    const known = ratings.filter(
+        rating => rating === "known"
+    ).length;
+
+    const review = ratings.filter(
+        rating => rating === "review"
+    ).length;
+
+    document.getElementById(
+        "known-count"
+    ).textContent = known;
+
+    document.getElementById(
+        "review-count"
+    ).textContent = review;
+
+    const progress = document.getElementById(
+        "flashcard-progress"
+    );
+
+    progress.max = activeCards.length;
+    progress.value = known + review;
+
+    document.getElementById(
+        "flashcard-message"
+    ).textContent =
+        known === activeCards.length
+        ? "🌸 Wonderful! You've learned every card!"
+        : known + review === activeCards.length
+        ? "♡ All cards reviewed! Keep practicing!"
+        : "Every little step helps you bloom!";
+}
+
+// Open and close the game.
+
+document.getElementById(
+    "open-flashcards"
+).addEventListener("click", openFlashcards);
+
+function closeFlashcards() {
+    fcPanel.hidden = true;
+}
+
+document.getElementById(
+    "close-flashcards"
+).addEventListener("click", () => {
+
+    closeFlashcards();
+
+    document.getElementById(
+        "open-flashcards"
+    ).focus();
+});
+
+// Close the old deck when changing subjects.
+
+document.querySelector(".grades")
+    .addEventListener("click", event => {
+        if (event.target.closest("[data-grade]")) {
+            closeFlashcards();
+        }
+    });
+
+document.querySelector(".subjects")
+    .addEventListener("click", event => {
+        if (event.target.closest("button")) {
+            closeFlashcards();
+        }
+    });
