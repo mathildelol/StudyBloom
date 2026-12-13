@@ -863,3 +863,125 @@ button[data-difficulty="challenge"] {
         font-size: 19px;
     }
 }
+
+/* ==============================
+   SAKURA'S MEMORY GARDEN
+   ============================== */
+
+#memory-panel {
+    grid-column: 1 / -1;
+    background: #FFF8EE;
+    border: 3px solid #F7BBD0;
+    border-radius: 30px;
+    padding: 25px;
+    text-align: center;
+}
+
+.memory-mascot {
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+}
+
+#memory-sequence,
+#memory-correct-sequence,
+#memory-user-sequence {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.memory-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DCEEF9;
+    border: 2px solid #BBDDF3;
+    border-radius: 20px;
+    width: 90px;
+    height: 90px;
+    box-sizing: border-box;
+    font-size: 28px;
+    color: #8B6855;
+}
+
+.memory-tile img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+}
+
+#memory-choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+#memory-choices button {
+    background: #FFE8DA;
+    border: 2px solid #FFC99F;
+    border-radius: 25px;
+    padding: 15px;
+    min-width: 0;
+}
+
+#memory-choices button:hover {
+    background: #FBE1EB;
+    border-color: #F7BBD0;
+}
+
+#memory-choices img {
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+}
+
+#memory-results {
+    background: #FFFCF6;
+    border: 2px solid #F7BBD0;
+    border-radius: 25px;
+    padding: 20px;
+}
+
+#memory-score {
+    font-size: 48px;
+    color: #426887;
+    font-weight: bold;
+}
+
+#memory-message {
+    color: #8B6855;
+    font-size: 18px;
+}
+
+#memory-instructions {
+    color: #426887;
+}
+
+#close-memory {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+
+    #memory-panel {
+        padding: 15px;
+    }
+
+    .memory-tile {
+        width: 60px;
+        height: 60px;
+    }
+
+    #memory-choices img {
+        height: 65px;
+    }
+
+    #memory-choices {
+        gap: 8px;
+    }
+}
