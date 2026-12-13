@@ -534,3 +534,32 @@ section {
         transform: none;
     }
 }
+
+/* INTERACTIVE GRADE AND SUBJECT SELECTION */
+
+button.selected-grade,
+button.selected-subject {
+    background: #F7BBD0;
+    border: 2px solid #D78FA9;
+    color: #704B5A;
+    box-shadow: 0 3px 0 #E8A8BF;
+}
+
+button.selected-grade::after,
+button.selected-subject::after {
+    content: " ♡";
+}
+
+.study-status {
+    background: #FFF0E3;
+    border: 2px dashed #FFC99F;
+    border-radius: 18px;
+    padding: 12px;
+    text-align: center;
+    color: #8B6855;
+    font-weight: bold;
+}
+
+.subjects button {
+    transition: background 0.2s ease;
+}
