@@ -182,7 +182,94 @@
 </section>
 
             <button id="open-quiz">📝 Practice Tests</button>
-            <button>🧠 Memory Games</button>
+            
+<section id="memory-panel" hidden>
+
+    <h2>🌸 Sakura's Memory Garden</h2>
+
+    <img src="images/sakura-pony.png"
+         class="memory-mascot"
+         alt="Sakura the pony">
+
+    <p>Memorize, remember &amp; bloom!</p>
+
+    <div id="memory-setup">
+
+        <h3>Choose your difficulty</h3>
+
+        <div class="difficulty-grid">
+
+            <button data-memory="3">
+                🌱 Easy
+            </button>
+
+            <button data-memory="4">
+                🌷 Medium
+            </button>
+
+            <button data-memory="5">
+                🌸 Hard
+            </button>
+
+            <button data-memory="6">
+                ⭐ Challenge
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="memory-play" hidden>
+
+        <h3 id="memory-instructions"></h3>
+
+        <div id="memory-sequence"></div>
+
+        <button id="memory-ready">
+            I'm ready!
+        </button>
+
+        <div id="memory-choices" hidden></div>
+
+        <button id="memory-undo" hidden>
+            Undo last choice
+        </button>
+
+    </div>
+
+    <div id="memory-results" hidden>
+
+        <h2>🌸 Round Complete!</h2>
+
+        <img src="images/bunny.png"
+             class="memory-mascot"
+             alt="StudyBloom bunny">
+
+        <p id="memory-score"></p>
+
+        <p id="memory-message"></p>
+
+        <p>Original sequence:</p>
+
+        <div id="memory-correct-sequence"></div>
+
+        <p>Your sequence:</p>
+
+        <div id="memory-user-sequence"></div>
+
+        <button id="memory-restart">
+            🔄 Play another round
+        </button>
+
+    </div>
+
+    <button id="close-memory">
+        🏡 Return to dashboard
+    </button>
+
+</section>
+
+           <button id="open-memory">🧠 Memory Games</button>
             <button>✏️ Create Study Sets</button>
         </section>
 
