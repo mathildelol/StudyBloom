@@ -270,7 +270,88 @@
 </section>
 
            <button id="open-memory">🧠 Memory Games</button>
-            <button>✏️ Create Study Sets</button>
+            
+<section id="study-sets-panel" hidden>
+
+    <h2>🌸 My Study Sets</h2>
+
+    <img src="images/sakura-pony.png"
+         class="study-set-mascot"
+         alt="Sakura the pony">
+
+    <p>Plant a little knowledge today!</p>
+
+    <div class="study-set-editor">
+
+        <h3>✏️ Create a Study Set</h3>
+
+        <label for="set-name">Study set name</label>
+
+        <input id="set-name"
+               maxlength="100"
+               placeholder="Example: Spanish Vocabulary">
+
+        <label for="set-question">
+            Question or term
+        </label>
+
+        <textarea id="set-question"
+                  maxlength="500"
+                  placeholder="Enter a question or term">
+        </textarea>
+
+        <label for="set-answer">
+            Answer or definition
+        </label>
+
+        <textarea id="set-answer"
+                  maxlength="1000"
+                  placeholder="Enter the answer">
+        </textarea>
+
+        <button id="add-custom-card">
+            ＋ Add flashcard
+        </button>
+
+        <h3>🐰 Your Flashcards</h3>
+
+        <p id="custom-card-count">0 cards</p>
+
+        <div id="custom-card-list"></div>
+
+        <button id="save-study-set">
+            🌸 Save study set
+        </button>
+
+        <button id="new-study-set">
+            ＋ New study set
+        </button>
+
+        <p id="study-set-message"
+           aria-live="polite"></p>
+
+    </div>
+
+    <div class="saved-study-sets">
+
+        <h3>📚 My Saved Study Sets</h3>
+
+        <div id="saved-set-list"></div>
+
+    </div>
+
+    <p class="storage-reminder">
+        Study sets are saved on this browser.
+        Avoid entering personal information.
+    </p>
+
+    <button id="close-study-sets">
+        🏡 Return to dashboard
+    </button>
+
+</section>
+
+            <button id="open-study-sets">✏️ Create Study Sets</button>
         </section>
 
         <section class="garden">
