@@ -103,381 +103,251 @@ function selectGrade(grade) {
     updateGradeButtons();
     displaySubjects();
     updateStatus();
-}
-
-// Highlight the selected grade.
-
-function updateGradeButtons() {
-
-    gradeButtons.forEach(button => {
-
-        const active =
-            Number(button.dataset.grade) ===
-            selectedGrade;
-
-        button.classList.toggle(
-            "selected-grade", active
-        );
-
-        button.setAttribute(
-            "aria-pressed", String(active)
-        );
-    });
-}
-
-// Display subjects for the selected grade.
-
-function displaySubjects() {
-
-    subjectSection.replaceChildren();
-
-    const heading = document.createElement("h2");
-
-    heading.textContent = selectedGrade
-        ? "Grade " + selectedGrade + " Subjects"
-        : "Choose a Subject";
-
-    subjectSection.appendChild(heading);
-
-    if (!selectedGrade) {
-
-        const message = document.createElement("p");
-
-        message.textContent =
-            "Choose your grade to begin!";
-
-        subjectSection.appendChild(message);
-        return;
-    }
-
-    subjectsByGrade[selectedGrade].forEach(subject => {
-
-        const button = document.createElement("button");
-
-        button.textContent = subject;
-
-        const active = subject === selectedSubject;
-
-        button.classList.toggle(
-            "selected-subject", active
-        );
-
-        button.setAttribute(
-            "aria-pressed", String(active)
-        );
-
-        button.addEventListener("click", () => {
-            selectSubject(subject);
-        });
-
-        subjectSection.appendChild(button);
-    });
-}
-
-// Select a subject.
-
-function selectSubject(subject) {
-
-    selectedSubject = subject;
-
-    localStorage.setItem(
-        "studybloomSubject", subject
-    );
-
-    displaySubjects();
-    updateStatus();
-}
-
-// Update the study dashboard.
-
-function updateStatus() {
-
-    if (!selectedGrade) {
-        statusMessage.textContent =
-            "🌸 Choose your grade to get started!";
-    } else if (!selectedSubject) {
-        statusMessage.textContent =
-            "🌸 Grade " + selectedGrade +
-            " — Choose a subject!";
-    } else {
-        statusMessage.textContent =
-            "🌸 Grade " + selectedGrade +
-            " • " + selectedSubject;
-    }
-}
-
-// Connect the grade buttons.
-
-gradeButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        selectGrade(
-            Number(button.dataset.grade)
-        );
-    });
-});
-
-// Restore preferences when the website opens.
-
-if (!subjectsByGrade[selectedGrade]) {
-    selectedGrade = null;
-}
-
-if (
-    !selectedGrade ||
-    !subjectsByGrade[selectedGrade].includes(
-        selectedSubject
-    )
-) {
-    selectedSubject = "";
-}
-
-updateGradeButtons();
-displaySubjects();
-updateStatus();
 
 
 // ======================================
-// STUDYBLOOM FLASHCARD GAME ENGINE
+// STUDYBLOOM IMPROVED FLASHCARD ENGINE
 // ======================================
 
-const fcPanel =
-    document.getElementById("flashcard-panel");
+const fc = id => document.getElementById(id);
 
-const fcCard =
-    document.getElementById("flashcard");
-
-let activeCards = [];
-let cardIndex = 0;
-let cardFlipped = false;
-let cardRatings = {};
+let fullDeck = [];
+let roundDeck = [];
+let roundRatings = {};
+let overallRatings = {};
+let currentCard = 0;
+let isFlipped = false;
 
 function openFlashcards() {
 
     if (!selectedGrade || !selectedSubject) {
-        alert("🌸 Please choose your grade and subject first!");
+        alert("🌸 Choose your grade and subject first!");
         return;
     }
 
     const deck =
         flashcardDatabase[selectedGrade]?.[selectedSubject];
 
-    if (!deck || deck.length === 0) {
+    if (!deck || !deck.length) {
         alert("🌸 Flashcards for this subject are coming soon!");
         return;
     }
 
-    activeCards = deck.map((card, index) => ({
+    fullDeck = deck.map((card, index) => ({
         id: index,
         question: card[0],
         answer: card[1]
     }));
 
-    cardIndex = 0;
-    cardFlipped = false;
-    cardRatings = {};
+    overallRatings = {};
 
-    document.getElementById(
-        "flashcard-topic"
-    ).textContent =
+    fc("flashcard-topic").textContent =
         "Grade " + selectedGrade +
         " • " + selectedSubject;
 
-    fcPanel.hidden = false;
+    fc("flashcard-panel").hidden = false;
 
-    renderFlashcard();
+    startRound(fullDeck);
 
-    fcPanel.scrollIntoView({
-        behavior: "auto",
+    fc("flashcard-panel").scrollIntoView({
         block: "start"
     });
-
-    fcCard.focus({ preventScroll: true });
 }
 
-// Display the current card.
+function startRound(deck) {
 
-function renderFlashcard() {
+    roundDeck = [...deck];
+    roundRatings = {};
+    currentCard = 0;
+    isFlipped = false;
 
-    if (!activeCards.length) return;
+    fc("flashcard-play").hidden = false;
+    fc("flashcard-results").hidden = true;
 
-    const card = activeCards[cardIndex];
+    renderCard();
+}
 
-    document.getElementById(
-        "card-content"
-    ).textContent =
-        cardFlipped ? card.answer : card.question;
+function renderCard() {
 
-    document.getElementById(
-        "card-side"
-    ).textContent =
-        cardFlipped ? "♡ ANSWER ♡" : "✧ QUESTION ✧";
+    const card = roundDeck[currentCard];
 
-    fcCard.classList.toggle(
-        "flipped", cardFlipped
+    if (!card) return;
+
+    fc("card-content").textContent =
+        isFlipped ? card.answer : card.question;
+
+    fc("card-side").textContent =
+        isFlipped ? "♡ ANSWER ♡" : "✧ QUESTION ✧";
+
+    fc("flashcard").classList.toggle(
+        "flipped", isFlipped
     );
 
-    document.getElementById(
-        "flashcard-counter"
-    ).textContent =
-        "Card " + (cardIndex + 1) +
-        " of " + activeCards.length;
+    fc("flashcard-counter").textContent =
+        "Card " + (currentCard + 1) +
+        " of " + roundDeck.length;
 
-    document.getElementById(
-        "known-card"
-    ).disabled = !cardFlipped;
+    fc("known-card").disabled = !isFlipped;
+    fc("review-card").disabled = !isFlipped;
 
-    document.getElementById(
-        "review-card"
-    ).disabled = !cardFlipped;
+    fc("previous-card").disabled = currentCard === 0;
 
-    updateFlashcardStats();
+    fc("next-card").disabled =
+        currentCard === roundDeck.length - 1;
+
+    updateCardStats();
 }
 
-// Flip the card.
-
-fcCard.addEventListener("click", () => {
-
-    cardFlipped = !cardFlipped;
-    renderFlashcard();
+fc("flashcard").addEventListener("click", () => {
+    isFlipped = !isFlipped;
+    renderCard();
 });
 
-// Move between cards.
+function moveCard(direction) {
 
-function moveFlashcard(direction) {
+    const next = currentCard + direction;
 
-    if (!activeCards.length) return;
+    if (next < 0 || next >= roundDeck.length) return;
 
-    cardIndex =
-        (cardIndex + direction + activeCards.length)
-        % activeCards.length;
-
-    cardFlipped = false;
-
-    renderFlashcard();
+    currentCard = next;
+    isFlipped = false;
+    renderCard();
 }
 
-document.getElementById(
-    "previous-card"
-).addEventListener("click", () => {
-    moveFlashcard(-1);
+fc("previous-card").addEventListener("click", () => {
+    moveCard(-1);
 });
 
-document.getElementById(
-    "next-card"
-).addEventListener("click", () => {
-    moveFlashcard(1);
+fc("next-card").addEventListener("click", () => {
+    moveCard(1);
 });
 
-// Shuffle the deck.
+function rateCard(rating) {
 
-document.getElementById(
-    "shuffle-cards"
-).addEventListener("click", () => {
+    if (!isFlipped) return;
 
-    for (let i = activeCards.length - 1; i > 0; i--) {
+    const card = roundDeck[currentCard];
 
-        const j = Math.floor(
-            Math.random() * (i + 1)
-        );
+    roundRatings[card.id] = rating;
+    overallRatings[card.id] = rating;
 
-        [activeCards[i], activeCards[j]] =
-            [activeCards[j], activeCards[i]];
+    updateCardStats();
+
+    const remaining = roundDeck.filter(card =>
+        !Object.hasOwn(roundRatings, card.id)
+    );
+
+    if (remaining.length === 0) {
+        finishRound();
+        return;
     }
 
-    cardIndex = 0;
-    cardFlipped = false;
+    const nextCard = remaining[0];
 
-    renderFlashcard();
-});
-
-// Record the student's answer.
-
-function rateFlashcard(rating) {
-
-    if (!activeCards.length || !cardFlipped) return;
-
-    const card = activeCards[cardIndex];
-
-    cardRatings[card.id] = rating;
-
-    moveFlashcard(1);
-}
-
-document.getElementById(
-    "known-card"
-).addEventListener("click", () => {
-    rateFlashcard("known");
-});
-
-document.getElementById(
-    "review-card"
-).addEventListener("click", () => {
-    rateFlashcard("review");
-});
-
-// Update progress.
-
-function updateFlashcardStats() {
-
-    const ratings = Object.values(cardRatings);
-
-    const known = ratings.filter(
-        rating => rating === "known"
-    ).length;
-
-    const review = ratings.filter(
-        rating => rating === "review"
-    ).length;
-
-    document.getElementById(
-        "known-count"
-    ).textContent = known;
-
-    document.getElementById(
-        "review-count"
-    ).textContent = review;
-
-    const progress = document.getElementById(
-        "flashcard-progress"
+    currentCard = roundDeck.findIndex(
+        card => card.id === nextCard.id
     );
 
-    progress.max = activeCards.length;
-    progress.value = known + review;
-
-    document.getElementById(
-        "flashcard-message"
-    ).textContent =
-        known === activeCards.length
-        ? "🌸 Wonderful! You've learned every card!"
-        : known + review === activeCards.length
-        ? "♡ All cards reviewed! Keep practicing!"
-        : "Every little step helps you bloom!";
+    isFlipped = false;
+    renderCard();
 }
 
-// Open and close the game.
-
-document.getElementById(
-    "open-flashcards"
-).addEventListener("click", openFlashcards);
-
-function closeFlashcards() {
-    fcPanel.hidden = true;
-}
-
-document.getElementById(
-    "close-flashcards"
-).addEventListener("click", () => {
-
-    closeFlashcards();
-
-    document.getElementById(
-        "open-flashcards"
-    ).focus();
+fc("known-card").addEventListener("click", () => {
+    rateCard("known");
 });
 
-// Close the old deck when changing subjects.
+fc("review-card").addEventListener("click", () => {
+    rateCard("review");
+});
+
+function updateCardStats() {
+
+    const ratings = Object.values(overallRatings);
+
+    fc("known-count").textContent =
+        ratings.filter(r => r === "known").length;
+
+    fc("review-count").textContent =
+        ratings.filter(r => r === "review").length;
+
+    fc("flashcard-progress").max = roundDeck.length;
+
+    fc("flashcard-progress").value =
+        Object.keys(roundRatings).length;
+}
+
+function finishRound() {
+
+    fc("flashcard-play").hidden = true;
+    fc("flashcard-results").hidden = false;
+
+    const missed = fullDeck.filter(card =>
+        overallRatings[card.id] === "review"
+    );
+
+    fc("flashcard-counter").textContent =
+        "Round complete!";
+
+    fc("flashcard-message").textContent =
+        missed.length === 0
+        ? "🌸 Amazing! You learned every card!"
+        : "Wonderful work! You have " +
+          missed.length + " cards left to practice.";
+
+    fc("retry-missed").hidden = missed.length === 0;
+}
+
+fc("retry-missed").addEventListener("click", () => {
+
+    const missed = fullDeck.filter(card =>
+        overallRatings[card.id] === "review"
+    );
+
+    if (missed.length) {
+        startRound(missed);
+    }
+});
+
+fc("restart-cards").addEventListener("click", () => {
+    overallRatings = {};
+    startRound(fullDeck);
+});
+
+fc("shuffle-cards").addEventListener("click", () => {
+
+    for (let i = roundDeck.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [roundDeck[i], roundDeck[j]] =
+            [roundDeck[j], roundDeck[i]];
+    }
+
+    currentCard = roundDeck.findIndex(card =>
+        !Object.hasOwn(roundRatings, card.id)
+    );
+
+    if (currentCard < 0) {
+        finishRound();
+        return;
+    }
+
+    isFlipped = false;
+    renderCard();
+});
+
+fc("open-flashcards").addEventListener(
+    "click", openFlashcards
+);
+
+function closeFlashcards() {
+    fc("flashcard-panel").hidden = true;
+}
+
+fc("close-flashcards").addEventListener("click", () => {
+    closeFlashcards();
+    fc("open-flashcards").focus();
+});
 
 document.querySelector(".grades")
     .addEventListener("click", event => {
