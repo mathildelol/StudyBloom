@@ -985,3 +985,140 @@ button[data-difficulty="challenge"] {
         gap: 8px;
     }
 }
+
+/* ==============================
+   PERSONAL STUDY SETS
+   ============================== */
+
+#study-sets-panel {
+    grid-column: 1 / -1;
+    background: #FFF8EE;
+    border: 3px solid #F7BBD0;
+    border-radius: 30px;
+    padding: 25px;
+    text-align: center;
+}
+
+.study-set-mascot {
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+}
+
+.study-set-editor {
+    background: #DCEEF9;
+    border: 2px solid #BBDDF3;
+    border-radius: 25px;
+    padding: 25px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.study-set-editor label {
+    display: block;
+    color: #426887;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+.study-set-editor input,
+.study-set-editor textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFCF6;
+    border: 2px solid #BBDDF3;
+    border-radius: 15px;
+    padding: 12px;
+    font: inherit;
+    color: #8B6855;
+}
+
+.study-set-editor textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.study-set-editor input:focus,
+.study-set-editor textarea:focus {
+    outline: 2px solid #D78FA9;
+    border-color: #F7BBD0;
+}
+
+#add-custom-card {
+    background: #FFC99F;
+    margin-top: 15px;
+}
+
+#save-study-set {
+    background: #F7BBD0;
+    border-color: #D78FA9;
+    margin-top: 15px;
+}
+
+.custom-card-item,
+.saved-set-item {
+    background: #FFFCF6;
+    border: 2px solid #FFC99F;
+    border-radius: 20px;
+    padding: 15px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.custom-card-item h4,
+.saved-set-item h4 {
+    color: #426887;
+    margin: 5px 0;
+}
+
+.custom-card-item p {
+    color: #8B6855;
+    white-space: pre-wrap;
+}
+
+.saved-study-sets {
+    background: #FFE8DA;
+    border: 2px dashed #FFC99F;
+    border-radius: 25px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.study-set-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.study-set-actions button {
+    flex: 1;
+    min-width: 90px;
+}
+
+.study-custom-button {
+    background: #E3EED7 !important;
+    border-color: #B9D3A5 !important;
+}
+
+.delete-custom-button {
+    background: #FBE1EB !important;
+    border-color: #F7BBD0 !important;
+}
+
+#study-set-message {
+    color: #426887;
+    font-weight: bold;
+}
+
+.storage-reminder {
+    color: #8B6855;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    #study-sets-panel,
+    .study-set-editor,
+    .saved-study-sets {
+        padding: 15px;
+    }
+}
